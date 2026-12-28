@@ -190,6 +190,16 @@ var inspect = function(object) {
     equal(templayed(template)(variables), expected, inspect(template) + ", " + inspect(variables));
   });
 
+  test("Literal backslashes", function() {
+    var template  = 'C:\\temp\\{{name}}\\new',
+        variables = {name: "docs"},
+        expected  = 'C:\\temp\\docs\\new';
+    equal(templayed(template)(variables), expected, inspect(template) + ", " + inspect(variables));
+
+    template = '\\"{{name}}\\"';
+    equal(templayed(template)(variables), '\\"docs\\"', inspect(template) + ", " + inspect(variables));
+  });
+
   test("Nested sections (http://mustache.github.com/#demo)", function() {
     var template = [
       "<h1>{{header}}</h1>",
